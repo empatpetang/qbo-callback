@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>QuickBooks login relay</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f7f8;color:#111;display:grid;place-items:center;min-height:100vh}
+  main{max-width:520px;padding:32px;background:#fff;border-radius:14px;box-shadow:0 1px 4px #0002}
+  h1{font-size:22px;margin:0 0 8px}
+  a{display:inline-block;margin-top:12px;padding:12px 18px;background:#2ca01c;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+  p{margin:8px 0}
+  small{color:#666}
+</style>
+</head>
+<body>
+<main>
+  <h1>Finishing your QuickBooks login…</h1>
+  <p id="msg">Sending you back to the app on your computer.</p>
+  <a id="go" href="#" hidden>Continue to the app</a>
+  <p><small>This page only passes Intuit's login reply to the app running on your own computer (localhost). It stores and sends nothing anywhere else.</small></p>
+</main>
+<script>
+  // Local address of the QuickBooks MCP server on this computer.
+  // Must match QBO_LOCAL_CALLBACK_URI in .env (default below).
+  var LOCAL_CALLBACK = 'http://localhost:3000/callback';
+  var q = window.location.search;
+  var go = document.getElementById('go');
+  if (/[?&](code|error)=/.test(q)) {
+    var target = LOCAL_CALLBACK + q;
+    go.href = target;
+    go.hidden = false;
+    window.location.replace(target);
+  } else {
+    document.getElementById('msg').textContent =
+      'Nothing to do here. This page is only used during the QuickBooks login.';
+  }
+</script>
+</body>
+</html>
